@@ -81,6 +81,12 @@ jobs:
           ref: main
           path: odin-html-builder
 
+      # The newest Odin release, not a pinned one, as in every library of the
+      # odin-rdf and odin-html families: an Odin release can still break
+      # source, and a library's own CI is where that should show first, before
+      # a consumer building with the new compiler finds it. The next step
+      # prints which release ran. dev-2026-12 was such a release: `odin test`
+      # began refusing a package with no `@(test)` proc, which ui/layout was.
       - uses: laytan/setup-odin@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -18,8 +18,10 @@ COLL := -collection:html=$(ODIN_HTML_ROOT)/odin-html-builder -collection:ui=.
 # Every component package, discovered rather than listed: there is one per
 # directory under ui/ and about forty of them, and a list that a new
 # component forgot to join would leave it silently unchecked -- the failure
-# runs toward no verification, which is the wrong direction. `ui/layout` has
-# no tests and is vetted all the same.
+# runs toward no verification, which is the wrong direction. For the same
+# reason a package with no `@(test)` proc is not skipped: since Odin
+# dev-2026-12 `odin test` refuses one, and that failure is the suite saying a
+# package is unverified, which is the answer wanted.
 PKGS := $(patsubst %/,%,$(sort $(dir $(wildcard ui/*/*.odin))))
 
 # The web half: the `oh-*` custom elements, their contract manifests and the
