@@ -45,15 +45,20 @@ concurrency:
 jobs:
   odin:
     strategy:
-      # One platform failing should not hide the other's results.
+      # Should a second platform join the matrix, one failing should not hide
+      # the other's results.
       fail-fast: false
       matrix:
-        # Two runners, the family's pair. Nothing here touches the platform --
-        # the components write markup to an `io.Writer` and the tests render
-        # to a string -- so the matrix proves the packages compile and pass
-        # the same on Linux, where an application serving them is deployed,
-        # and on darwin, where it is developed.
-        os: [ubuntu-latest, macos-latest]
+        # One runner, Linux, where an application serving these components is
+        # deployed. Nothing here touches the platform -- the components write
+        # markup to an `io.Writer` and the tests render to a string -- so the
+        # packages compile and pass the same on darwin, where they are
+        # developed.
+        #
+        # **No macOS runner, by the owner's decision (2026-12-18):** a macOS
+        # runner bills at about ten times a Linux one, and darwin is covered by
+        # maintainers' local tests, not CI.
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
 
     steps:
